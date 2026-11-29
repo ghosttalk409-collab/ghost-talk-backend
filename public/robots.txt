@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Nothing on the site is secret, but these pages must never show up in search results.
+Disallow: /admin-panel
+Disallow: /master-registry
+Disallow: /affiliate-registry
+
+Sitemap: https://ghost-talk-backend.onrender.com/sitemap.xml

@@ -3,364 +3,807 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ghost Talk — Private, Encrypted, No Trace Messaging</title>
-  <meta name="description" content="End-to-end encrypted chat, calls and file sharing with no sign-up and no stored messages.">
+  <title>Ghost Talk — Free Encrypted Messenger | Private Chat, Calls &amp; File Sharing, No Sign-Up</title>
+  <meta name="description" content="Ghost Talk is a free end-to-end encrypted messenger: private chat, encrypted voice and video calls, and encrypted file sharing with no sign-up, no phone number and no stored messages. Your first week of Premium is free.">
+  <meta name="keywords" content="ghost talk, encrypted messenger, private chat app, anonymous messaging, no sign up chat, end-to-end encrypted calls, secure file sharing, private video call, ghost chat">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ghost-talk-backend.onrender.com/">
   <meta name="theme-color" content="#0e1110">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ghost Talk">
+  <meta property="og:url" content="https://ghost-talk-backend.onrender.com/">
+  <meta property="og:title" content="Ghost Talk — Private, Encrypted Messaging With No Trace">
+  <meta property="og:description" content="End-to-end encrypted chat, calls and files. No sign-up, no phone number, nothing stored. Your first week of Premium is free.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ghost Talk — Private, Encrypted Messaging With No Trace">
+  <meta name="twitter:description" content="End-to-end encrypted chat, calls and files. No sign-up, no phone number, nothing stored. Your first week of Premium is free.">
+
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="manifest" href="/manifest.json">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ghost Talk",
+    "alternateName": "Ghost Talk Encrypted Messenger",
+    "applicationCategory": "CommunicationApplication",
+    "operatingSystem": "Android, Web browser",
+    "url": "https://ghost-talk-backend.onrender.com/",
+    "description": "Ghost Talk is a private, end-to-end encrypted messenger with encrypted voice and video calls and encrypted file sharing. No sign-up, no phone number, no email, and no stored messages.",
+    "featureList": [
+      "End-to-end encrypted messaging",
+      "Encrypted voice calls",
+      "Encrypted video calls",
+      "Encrypted file and photo sharing",
+      "No sign-up, email or phone number",
+      "Anonymous Ghost ID",
+      "Custom handle"
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Encrypted chat and encrypted voice calls, free for as long as you use Ghost Talk."
+      },
+      {
+        "@type": "Offer",
+        "name": "Premium",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "description": "Encrypted video calls, encrypted file sharing, group calls and a custom handle. Free for the first week, then 9.99 USD per month or 89.99 USD per year."
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Ghost Talk free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Encrypted chat and encrypted voice calls are free forever. For the first week every account also gets Premium free: encrypted video calls, encrypted file sharing and a custom handle. After that first week Premium is optional and costs 9.99 USD per month or 89.99 USD per year. Nothing is charged automatically." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a phone number or email to sign up?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. There is no sign-up form. Ghost Talk creates an anonymous Ghost ID on your device, and your contacts reach you with that ID or by scanning your QR code. No phone number, email address or name is ever asked for." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Ghost Talk read my messages?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Messages, files and call setup are encrypted on your device before they leave it. The server only relays unreadable ciphertext in memory and never stores message content." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens after my free week ends?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Your account does not change and nothing is charged. Chat and voice calls keep working for free. Video calls, file sharing, group calls and custom handles pause until you choose a monthly or yearly Premium plan." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I pay for Premium?",
+        "acceptedAnswer": { "@type": "Answer", "text": "With cryptocurrency, so no card and no name are needed. Premium switches on automatically once the network confirms the payment, usually within a few minutes." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Ghost Talk work on Android and on the web?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Both. You can open the encrypted web app in any modern browser, or download the Android app for alerts when Ghost Talk is closed." }
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg-deep: #0e1110;
       --bg-card: #141817;
+      --bg-soft: #101413;
       --accent-gold: #c5a059;
       --accent-gold-hover: #d4af37;
+      --accent-gold-soft: #e0bf78;
       --text-main: #e2e8f0;
       --text-muted: #8892b0;
       --border-subtle: #232d2a;
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-deep);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- offer strip ---------- */
+    .offer-strip {
+      background: linear-gradient(90deg, #1c1a12, #2a2416 50%, #1c1a12);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+      font-size: 13px;
+      text-align: center;
+      padding: 9px 16px;
+      color: #e8d7ad;
+      letter-spacing: 0.2px;
+    }
+    .offer-strip strong { color: #fff; }
+    .offer-strip .pill {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: #0b0d0c;
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+
+    /* ---------- header ---------- */
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 17, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 40px 20px;
-    }
-
-    .hero-container {
-      max-width: 800px;
-      width: 100%;
-      text-align: center;
-      margin-top: 40px;
-    }
-
-    .brand-kicker {
-      font-family: serif;
-      font-size: 14px;
-      letter-spacing: 3px;
-      color: var(--accent-gold);
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    h1 {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(36px, 6vw, 64px);
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--text-main);
-      margin-bottom: 24px;
-    }
-
-    h1 span {
-      color: var(--accent-gold);
-    }
-
-    .subtitle {
-      font-size: clamp(15px, 2vw, 18px);
-      color: var(--text-muted);
-      line-height: 1.6;
-      max-width: 640px;
-      margin: 0 auto 36px auto;
-    }
-
-    .cta-group {
-      display: flex;
       gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 50px;
+      padding: 14px 0;
     }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text-main); font-weight: 600; }
+    .brand svg { width: 26px; height: 26px; }
+    .brand small { display: block; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+    .nav-links { display: none; gap: 22px; font-size: 14px; }
+    .nav-links a { color: var(--text-muted); }
+    .nav-links a:hover { color: var(--accent-gold); text-decoration: none; }
+    @media (min-width: 800px) { .nav-links { display: flex; } }
 
+    /* ---------- buttons ---------- */
     .btn {
-      padding: 14px 28px;
-      font-size: 15px;
-      font-weight: 600;
-      border-radius: 4px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      white-space: nowrap;
     }
-
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
     .btn-primary {
-      background: var(--accent-gold);
-      color: #000;
-      border: 1px solid var(--accent-gold);
-      box-shadow: 0 4px 20px rgba(197, 160, 89, 0.2);
+      background: linear-gradient(135deg, var(--accent-gold-soft), var(--accent-gold));
+      color: #0b0d0c;
+      box-shadow: 0 8px 26px rgba(197, 160, 89, 0.18);
     }
+    .btn-primary:hover { background: linear-gradient(135deg, #f0cf8a, var(--accent-gold-hover)); }
+    .btn-secondary { background: transparent; color: var(--accent-gold-soft); border-color: rgba(197, 160, 89, 0.55); }
+    .btn-secondary:hover { background: rgba(197, 160, 89, 0.1); }
+    .btn-small { padding: 9px 16px; font-size: 13px; }
 
-    .btn-primary:hover {
-      background: var(--accent-gold-hover);
-      transform: translateY(-1px);
+    /* ---------- hero ---------- */
+    .hero { padding: 62px 0 46px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40% 10% auto 10%;
+      height: 420px;
+      background: radial-gradient(closest-side, rgba(197, 160, 89, 0.14), transparent 70%);
+      pointer-events: none;
     }
-
-    .btn-secondary {
-      background: var(--bg-card);
+    .kicker {
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
       color: var(--accent-gold);
-      border: 1px solid var(--accent-gold);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(33px, 6vw, 58px);
+      line-height: 1.12;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    h1 span { color: var(--accent-gold); }
+    .subtitle {
+      font-size: clamp(15px, 2vw, 17.5px);
+      color: #a9b3c6;
+      max-width: 640px;
+      margin: 0 auto 30px;
+    }
+    .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: center; font-size: 12.5px; color: var(--text-muted); }
+    .chips span::before { content: "✓"; color: var(--accent-gold); margin-right: 6px; }
+
+    /* ---------- generic section ---------- */
+    section { padding: 54px 0; }
+    .section-head { text-align: center; max-width: 660px; margin: 0 auto 34px; }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--text-muted); font-size: 15px; }
+
+    /* ---------- launch week ---------- */
+    .launch { background: var(--bg-soft); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .launch-card {
+      background: linear-gradient(160deg, rgba(197, 160, 89, 0.14), rgba(20, 24, 23, 0.9));
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 14px;
+      padding: 30px 26px;
+      text-align: center;
+    }
+    .launch-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      font-weight: 700;
+      color: #0b0d0c;
+      background: linear-gradient(135deg, var(--accent-gold-soft), var(--accent-gold));
+      border-radius: 999px;
+      padding: 3px 11px;
+      margin-bottom: 14px;
+    }
+    .launch-card h2 { font-family: var(--serif); font-size: clamp(23px, 3.4vw, 32px); margin-bottom: 10px; }
+    .launch-card > p { color: #a9b3c6; font-size: 15px; max-width: 620px; margin: 0 auto 26px; }
+    .launch-steps { display: grid; gap: 14px; text-align: left; margin-bottom: 22px; }
+    @media (min-width: 720px) { .launch-steps { grid-template-columns: repeat(3, 1fr); } }
+    .step {
+      background: rgba(9, 12, 11, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .step .n {
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .step strong { display: block; font-size: 14.5px; margin-bottom: 5px; color: var(--text-main); }
+    .step p { font-size: 13px; color: var(--text-muted); }
+    .launch-fine { font-size: 12px; color: var(--text-muted); }
+
+    /* ---------- feature grid ---------- */
+    .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 940px) { .grid.three { grid-template-columns: repeat(3, 1fr); } }
+    .feature {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .feature:hover { border-color: rgba(197, 160, 89, 0.45); transform: translateY(-2px); }
+    .feature .ico { font-size: 20px; margin-bottom: 10px; display: block; }
+    .feature h3 { font-family: var(--serif); font-size: 17px; font-weight: 400; margin-bottom: 6px; color: var(--text-main); }
+    .feature p { font-size: 13.5px; color: var(--text-muted); }
+    .feature .tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 999px;
+      padding: 2px 8px;
     }
 
-    .btn-secondary:hover {
-      background: rgba(197, 160, 89, 0.1);
-      transform: translateY(-1px);
+    /* ---------- how it works ---------- */
+    .p2p { background: var(--bg-soft); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .how { display: grid; gap: 16px; counter-reset: step; }
+    @media (min-width: 760px) { .how { grid-template-columns: repeat(3, 1fr); } }
+    .how-item { position: relative; padding-left: 52px; }
+    .how-item::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 0;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      color: var(--accent-gold);
+      font-family: var(--serif);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
     }
+    .how-item h3 { font-size: 15.5px; margin-bottom: 5px; }
+    .how-item p { font-size: 13.5px; color: var(--text-muted); }
 
-
-    /* Plans */
-    .plans { display: grid; gap: 16px; grid-template-columns: 1fr; max-width: 720px; width: 100%; margin: 0 auto 40px auto; text-align: left; }
-    @media (min-width: 640px) { .plans { grid-template-columns: 1fr 1fr; } }
-    .plan { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 26px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-    .plan.premium { border-color: var(--accent-gold); background: linear-gradient(180deg, rgba(197,160,89,0.10), var(--bg-card)); }
-    .plan h3 { font-family: Georgia, serif; font-size: 18px; color: var(--accent-gold); margin-bottom: 4px; font-weight: normal; letter-spacing: .5px; }
-    .plan .price { font-family: Georgia, serif; font-size: 30px; color: var(--text-main); margin: 6px 0 14px; }
-    .plan .price small { font-size: 13px; color: var(--text-muted); font-family: sans-serif; }
-    .plan ul { list-style: none; display: grid; gap: 9px; font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
-    .plan li::before { content: '✦'; color: var(--accent-gold); margin-right: 10px; }
+    /* ---------- plans ---------- */
+    .plans { display: grid; gap: 18px; grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; text-align: left; }
+    @media (min-width: 680px) { .plans { grid-template-columns: 1fr 1fr; } }
+    .plan {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 26px;
+      position: relative;
+    }
+    .plan.premium { border-color: rgba(197, 160, 89, 0.7); background: linear-gradient(180deg, rgba(197, 160, 89, 0.1), var(--bg-card)); }
+    .plan .ribbon {
+      position: absolute;
+      top: -11px; right: 18px;
+      background: var(--accent-gold);
+      color: #0b0d0c;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 3px 10px;
+      text-transform: uppercase;
+    }
+    .plan h3 { font-family: var(--serif); font-size: 19px; font-weight: 400; color: var(--accent-gold); margin-bottom: 4px; }
+    .plan .price { font-family: var(--serif); font-size: 32px; margin: 8px 0 4px; }
+    .plan .price small { font-size: 13px; color: var(--text-muted); font-family: inherit; }
+    .plan .price-note { font-size: 12px; color: var(--accent-gold-soft); margin-bottom: 16px; }
+    .plan ul { list-style: none; display: grid; gap: 9px; font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px; }
+    .plan li::before { content: "✦"; color: var(--accent-gold); margin-right: 9px; }
     .plan .btn { width: 100%; }
-    .plan-note { font-size: 12px; color: var(--text-muted); text-align: center; margin: -22px auto 40px; max-width: 520px; line-height: 1.6; }
+    .plan-footnote { font-size: 12.5px; color: var(--text-muted); text-align: center; margin-top: 18px; }
 
-    /* Interactive Info Tabs Container */
+    /* ---------- compare table ---------- */
+    .compare { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 12px; margin-top: 34px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 480px; }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); }
+    thead th { font-family: var(--serif); font-weight: 400; font-size: 14px; color: var(--accent-gold); background: rgba(197, 160, 89, 0.06); }
+    tbody tr:last-child td { border-bottom: none; }
+    td:not(:first-child), th:not(:first-child) { text-align: center; }
+    .yes { color: var(--accent-gold); }
+    .no { color: #5b6478; }
+    .compare-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; text-align: center; }
+
+    /* ---------- security tabs ---------- */
     .info-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 30px;
-      max-width: 720px;
-      width: 100%;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-      margin-bottom: 40px;
-      text-align: left;
+      border-radius: 12px;
+      padding: 26px;
+      max-width: 760px;
+      margin: 0 auto;
     }
-
-    .tabs-header {
-      display: flex;
-      gap: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 12px;
-      margin-bottom: 20px;
-      overflow-x: auto;
-    }
-
+    .tabs-header { display: flex; gap: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 18px; overflow-x: auto; }
     .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 600;
+      background: transparent; border: none; color: var(--text-muted);
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      padding: 6px 12px; border-radius: 5px; white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--accent-gold); }
+    .tab-btn.active { color: var(--accent-gold); background: rgba(197, 160, 89, 0.1); border: 1px solid var(--accent-gold); }
+    .tab-content { display: none; font-size: 13.5px; color: var(--text-muted); }
+    .tab-content.active { display: block; }
+    .tab-content h3 { color: var(--text-main); font-size: 16px; font-family: var(--serif); font-weight: 400; margin-bottom: 8px; }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 760px; margin: 0 auto; }
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+    details[open] { border-color: rgba(197, 160, 89, 0.4); }
+    summary {
       cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 4px;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .tab-btn:hover {
-      color: var(--accent-gold);
-    }
-
-    .tab-btn.active {
-      color: var(--accent-gold);
-      background: rgba(197, 160, 89, 0.1);
-      border: 1px solid var(--accent-gold);
-    }
-
-    .tab-content {
-      display: none;
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .tab-content h3 {
+      font-size: 14.5px;
+      font-weight: 600;
       color: var(--text-main);
-      font-size: 16px;
-      margin-bottom: 8px;
-      font-family: serif;
-    }
-
-    footer {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 20px 0;
-      border-top: 1px solid var(--border-subtle);
-      width: 100%;
-      max-width: 800px;
+      list-style: none;
       display: flex;
       justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent-gold); font-size: 18px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { font-size: 13.5px; color: var(--text-muted); margin-top: 10px; }
+
+    /* ---------- final CTA ---------- */
+    .final { text-align: center; padding: 62px 0 70px; }
+    .final h2 { font-family: var(--serif); font-size: clamp(26px, 4vw, 38px); margin-bottom: 12px; }
+    .final p { color: var(--text-muted); max-width: 560px; margin: 0 auto 28px; font-size: 15px; }
+
+    /* ---------- footer ---------- */
+    footer.site {
+      border-top: 1px solid var(--border-subtle);
+      padding: 26px 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      justify-content: space-between;
+      align-items: center;
     }
+    footer.site a { color: var(--text-muted); }
+    footer.site a:hover { color: var(--accent-gold); }
 
-    footer a {
-      color: var(--accent-gold);
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Modal Overlay */
+    /* ---------- modal ---------- */
     .modal {
       display: none;
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.85);
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
       z-index: 100;
-      align-items: center;
-      justify-content: center;
+      align-items: center; justify-content: center;
       padding: 20px;
     }
-
     .modal-content {
       background: var(--bg-card);
       border: 1px solid var(--accent-gold);
-      border-radius: 8px;
-      max-width: 600px;
+      border-radius: 10px;
+      max-width: 620px;
       width: 100%;
       padding: 30px;
-      max-height: 80vh;
+      max-height: 82vh;
       overflow-y: auto;
-      color: var(--text-main);
       position: relative;
     }
-
-    .modal-content h2 {
-      color: var(--accent-gold);
-      font-family: serif;
-      margin-bottom: 16px;
-    }
-
-    .modal-content p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-
-    .close-modal {
-      position: absolute;
-      top: 20px; right: 20px;
-      background: transparent;
-      border: none;
-      color: var(--accent-gold);
-      font-size: 20px;
-      cursor: pointer;
-    }
+    .modal-content h2 { color: var(--accent-gold); font-family: var(--serif); font-weight: 400; margin-bottom: 14px; }
+    .modal-content p { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+    .close-modal { position: absolute; top: 16px; right: 18px; background: transparent; border: none; color: var(--accent-gold); font-size: 22px; cursor: pointer; }
   </style>
 </head>
 <body>
 
-  <div class="hero-container">
-    <div class="brand-kicker">❖ GHOST TALK — Private Communication</div>
-    <h1>Absolute Privacy, <span>Without Compromise</span></h1>
-    <p class="subtitle">
-      A private, end-to-end encrypted space for messages, calls and files. No sign-up, no phone number, no email. Nothing is stored once you close the app.
-    </p>
-
-    <div class="cta-group">
-      <a href="/app" class="btn btn-primary">Launch Secure Web App</a>
-      <a href="/download-apk" class="btn btn-secondary">Download Android APK</a>
-    </div>
-
-
-    <!-- Plans -->
-    <div class="plans">
-      <div class="plan">
-        <h3>Free</h3>
-        <div class="price">$0</div>
-        <ul>
-          <li>End-to-end encrypted chat</li>
-          <li>Encrypted voice calls</li>
-          <li>No sign-up, no email, no phone number</li>
-          <li>Nothing stored once you close the app</li>
-        </ul>
-        <a href="/app" class="btn btn-secondary">Start free</a>
-      </div>
-      <div class="plan premium">
-        <h3>Premium</h3>
-        <div class="price"><span id="price-monthly">$9.99</span> <small>/ month</small></div>
-        <ul>
-          <li>Everything in Free</li>
-          <li>Encrypted video calls</li>
-          <li>Encrypted file and photo sharing</li>
-          <li>Your own handle: GHOST-YOURNAME</li>
-          <li>Pay with crypto: no name, no card</li>
-        </ul>
-        <a href="/app" class="btn btn-primary">Get Premium</a>
-      </div>
-    </div>
-    <div class="plan-note">Yearly plan: <span id="price-yearly">$89.99</span> <span id="price-save"></span>. Premium activates automatically after your payment is confirmed on the network.</div>
-
-    <!-- Interactive Information Card -->
-    <div class="info-card" style="margin: 0 auto;">
-      <div class="tabs-header">
-        <button class="tab-btn active" onclick="switchTab(event, 'tab-ram')">RAM Architecture</button>
-        <button class="tab-btn" onclick="switchTab(event, 'tab-p2p')">Direct WebRTC P2P</button>
-        <button class="tab-btn" onclick="switchTab(event, 'tab-ephemeral')">Ephemeral Security</button>
-      </div>
-
-      <div id="tab-ram" class="tab-content active">
-        <h3>Zero-Trace Memory State</h3>
-        <p>Messages, files and call setup are end-to-end encrypted on your device before they leave it. Our server only relays unreadable ciphertext in memory: it never stores message content, and nothing is written to disk once a chat ends. To make accounts and subscriptions work we keep a minimal record: your anonymous Ghost ID, a one-way hash of your device secret, your plan status and expiry, and your optional custom handle.</p>
-      </div>
-
-      <div id="tab-p2p" class="tab-content">
-        <h3>Sovereign Peer Routing</h3>
-        <p>Voice and video calls flow directly between peers over encrypted WebRTC connections, and the server only helps them find each other. Text and files are encrypted end to end and relayed as ciphertext, so even we cannot read them.</p>
-      </div>
-
-      <div id="tab-ephemeral" class="tab-content">
-        <h3>Cryptographic Isolation</h3>
-        <p>Engineered with Old Money discretion. Every chat uses fresh keys that exist only in memory (ECDH P-256 with AES-256-GCM). Compare the security code with your contact to confirm nobody is intercepting. When you end a session the chat and its keys are erased from your device. Optional alerts wake your phone with a generic, content-free ping; messages and calls are never sent through the push service, and you can block anyone from reaching you.</p>
-      </div>
-    </div>
+  <div class="offer-strip">
+    <span class="pill">LAUNCH OFFER</span>
+    Your first <strong>7 days of Premium are free</strong> — every feature unlocked. <a href="#launch-week">How it works</a>
   </div>
 
-  <footer>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0bf78"/><stop offset="1" stop-color="#8f7236"/></linearGradient></defs><path d="M32 4 56 13v17c0 14-10 25-24 30C18 55 8 44 8 30V13z" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 18c-6 0-10 4-10 10v12l3.5-3 3 3 3.5-3 3.5 3 3-3 3.5 3V28c0-6-4-10-10-10z" fill="url(#g)"/><circle cx="28" cy="28" r="2" fill="#0b0d0c"/><circle cx="36" cy="28" r="2" fill="#0b0d0c"/></svg>
+        <span>Ghost Talk<small>Private · Encrypted · No Trace</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#launch-week">Free week</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#security">Security</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="/app" class="btn btn-primary btn-small">Open the app</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="kicker">❖ Ghost Talk — Private Communication</div>
+      <h1>A private conversation that <span>leaves no trace</span></h1>
+      <p class="subtitle">
+        End-to-end encrypted messages, voice calls, video calls and files. No sign-up, no phone number,
+        no email — and nothing kept on the server once you close the app.
+      </p>
+      <div class="cta-group">
+        <a href="/app" class="btn btn-primary">Start free — first week fully unlocked</a>
+        <a href="/download-apk" class="btn btn-secondary">Download for Android</a>
+      </div>
+      <div class="chips">
+        <span>No sign-up</span>
+        <span>No phone number</span>
+        <span>Messages never stored</span>
+        <span>Works in any browser</span>
+      </div>
+    </div>
+
+    <section class="launch" id="launch-week">
+      <div class="wrap">
+        <div class="launch-card">
+          <span class="launch-badge">FREE LAUNCH WEEK</span>
+          <h2>Your first 7 days are Premium. Free.</h2>
+          <p>
+            To celebrate the launch, every new Ghost Talk account gets the full Premium experience for one week:
+            encrypted video calls, encrypted file sharing, group calls and your own custom handle. Nothing is
+            charged now and nothing renews by itself.
+          </p>
+          <div class="launch-steps">
+            <div class="step">
+              <span class="n">Day 1 — 7</span>
+              <strong>Everything is unlocked</strong>
+              <p>Video calls, files and photos, group calls and a custom handle like GHOST-YOURNAME. All included.</p>
+            </div>
+            <div class="step">
+              <span class="n">Day 8</span>
+              <strong>You decide</strong>
+              <p>Chat and voice calls stay free forever. Premium features pause until you pick a monthly or yearly plan.</p>
+            </div>
+            <div class="step">
+              <span class="n">No surprises</span>
+              <strong>Nothing auto-charges</strong>
+              <p>No card is stored and no plan starts on its own. Your account and your contacts are untouched.</p>
+            </div>
+          </div>
+          <a href="/app" class="btn btn-primary">Claim the free week</a>
+          <p class="launch-fine" style="margin-top: 14px;">The countdown is shown inside the app, so you always know how many days are left.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What you get, without giving anything up</h2>
+          <p>No profile, no address book upload, no advertising. Just encryption that works.</p>
+        </div>
+        <div class="grid three">
+          <div class="feature">
+            <span class="ico">🔒</span>
+            <h3>End-to-end encrypted chat</h3>
+            <p>Every message is sealed on your device with fresh keys (ECDH P-256 + AES-256-GCM) before it leaves. The server only relays unreadable ciphertext.</p>
+          </div>
+          <div class="feature">
+            <span class="ico">📞</span>
+            <h3>Encrypted voice calls</h3>
+            <p>Calls connect directly between the two phones over encrypted WebRTC. The server just helps them find each other.</p>
+          </div>
+          <div class="feature">
+            <span class="ico">🎥</span>
+            <h3>Encrypted video calls</h3>
+            <p>Face to face without a middleman reading along. Video and group calls are part of the free launch week.</p>
+            <span class="tag">Premium</span>
+          </div>
+          <div class="feature">
+            <span class="ico">📎</span>
+            <h3>Private file sharing</h3>
+            <p>Send a document or a photo the same way you send a message: encrypted on your device, relayed as ciphertext, never stored.</p>
+            <span class="tag">Premium</span>
+          </div>
+          <div class="feature">
+            <span class="ico">👻</span>
+            <h3>An anonymous Ghost ID</h3>
+            <p>You are GHOST-XXXXXXXX and nothing else. No phone number, no email, no real name — share your ID or your QR code to be reachable.</p>
+          </div>
+          <div class="feature">
+            <span class="ico">🪪</span>
+            <h3>Your own handle</h3>
+            <p>Prefer to be remembered as something other than a random code? Pick a custom handle instead of your Ghost ID.</p>
+            <span class="tag">Premium</span>
+          </div>
+          <div class="feature">
+            <span class="ico">🧹</span>
+            <h3>Erase everything, instantly</h3>
+            <p>One button wipes contacts, chat history and encryption keys from the device. End a session and its keys are gone for good.</p>
+          </div>
+          <div class="feature">
+            <span class="ico">🛡️</span>
+            <h3>Verify who you are talking to</h3>
+            <p>Compare the short security code with your contact out loud to prove nobody is in the middle.</p>
+          </div>
+          <div class="feature">
+            <span class="ico">🚫</span>
+            <h3>Block anyone, silently</h3>
+            <p>Blocked people cannot message, call or alert you. Their ID is stored only as a one-way hash.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p2p">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three steps and you are talking</h2>
+          <p>No account to create, no verification code to wait for.</p>
+        </div>
+        <div class="how">
+          <div class="how-item">
+            <h3>Open Ghost Talk</h3>
+            <p>In the browser or with the Android app. A Ghost ID and your encryption keys are created on your device in a second.</p>
+          </div>
+          <div class="how-item">
+            <h3>Share your Ghost ID</h3>
+            <p>Send it however you like, or let your friend scan your QR code. That is the only thing they need.</p>
+          </div>
+          <div class="how-item">
+            <h3>Talk freely</h3>
+            <p>Messages, calls and files are encrypted before they leave your phone. Close the app and the conversation is gone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Free forever, or a week of everything</h2>
+          <p>Start with the free week. Pay only if you want the extra features afterwards.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">$0 <small>forever</small></div>
+            <p class="price-note">No card, no trial clock for the basics.</p>
+            <ul>
+              <li>End-to-end encrypted chat</li>
+              <li>Encrypted voice calls</li>
+              <li>Anonymous Ghost ID and QR code</li>
+              <li>Nothing stored after you close the app</li>
+              <li>Works in the browser and on Android</li>
+            </ul>
+            <a href="/app" class="btn btn-secondary">Start free</a>
+          </div>
+          <div class="plan premium">
+            <span class="ribbon">Free your first week</span>
+            <h3>Premium</h3>
+            <div class="price"><span id="price-monthly">$9.99</span> <small>/ month</small></div>
+            <p class="price-note">or <span id="price-yearly">$89.99</span> a year <span id="price-save"></span> — paid in crypto, no card needed.</p>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Encrypted video calls</li>
+              <li>Encrypted file and photo sharing</li>
+              <li>Group calls with a Premium host</li>
+              <li>Your own handle: GHOST-YOURNAME</li>
+            </ul>
+            <a href="/app" class="btn btn-primary">Try it free for 7 days</a>
+          </div>
+        </div>
+
+        <div class="compare">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Free</th><th>Premium</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Encrypted text chat</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Encrypted voice calls</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Anonymous Ghost ID &amp; QR code</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Encrypted video calls</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>Encrypted file and photo sharing</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>Group calls</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>Custom handle</td><td class="no">—</td><td class="yes">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-note">During your free launch week, every row says yes — Premium is switched on for the whole week.</p>
+      </div>
+    </section>
+
+    <section class="p2p" id="security">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How the privacy actually works</h2>
+          <p>Written plainly, because vague claims are not worth much.</p>
+        </div>
+        <div class="info-card">
+          <div class="tabs-header">
+            <button class="tab-btn active" onclick="switchTab(event, 'tab-ram')">Nothing stored</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-p2p')">Direct connections</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-ephemeral')">Keys that vanish</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-limit')">What we do keep</button>
+          </div>
+
+          <div id="tab-ram" class="tab-content active">
+            <h3>Zero-trace memory state</h3>
+            <p>Messages, files and call setup are encrypted on your device before they leave it. Our server only relays unreadable ciphertext in memory: it never stores message content, and nothing is written to disk once a chat ends.</p>
+          </div>
+
+          <div id="tab-p2p" class="tab-content">
+            <h3>Sovereign peer routing</h3>
+            <p>Voice and video calls flow directly between peers over encrypted WebRTC connections, and the server only helps them find each other. Text and files are encrypted end to end and relayed as ciphertext, so even we cannot read them.</p>
+          </div>
+
+          <div id="tab-ephemeral" class="tab-content">
+            <h3>Cryptographic isolation</h3>
+            <p>Every chat uses fresh keys that exist only in memory (ECDH P-256 with AES-256-GCM). Compare the security code with your contact to confirm nobody is intercepting. When you end a session the chat and its keys are erased from your device. Optional alerts wake your phone with a generic, content-free ping; messages and calls are never sent through the push service.</p>
+          </div>
+
+          <div id="tab-limit" class="tab-content">
+            <h3>What a working service has to keep</h3>
+            <p>To make accounts and plans work we keep a minimal record: your anonymous Ghost ID, a one-way hash of your device secret, your plan status and expiry, and your optional custom handle. Payments are handled by NOWPayments and we only receive the confirmation. There are no cookies, no tracking pixels and no third-party analytics on this site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Questions people actually ask</h2>
+          <p>Short answers, no marketing fog.</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Is Ghost Talk really free?</summary>
+            <p>Yes. Encrypted chat and encrypted voice calls are free and stay free. On top of that, every account gets the first week of Premium free, with video calls, file sharing, group calls and a custom handle. After the week, Premium is optional: <span class="live-monthly">$9.99</span> a month or <span class="live-yearly">$89.99</span> a year. Nothing is charged automatically.</p>
+          </details>
+          <details>
+            <summary>Do I need a phone number or email to sign up?</summary>
+            <p>No. There is no sign-up form at all. Ghost Talk creates an anonymous Ghost ID on your device, and people reach you with that ID or by scanning your QR code.</p>
+          </details>
+          <details>
+            <summary>What happens after the free week ends?</summary>
+            <p>Your account does not change and nothing is charged. Chat and voice calls keep working for free. Video calls, file sharing, group calls and custom handles pause until you choose a plan — and if you buy during the week, the time you paid for simply starts when the free week ends.</p>
+          </details>
+          <details>
+            <summary>Can Ghost Talk read my messages?</summary>
+            <p>No. Messages, files and call setup are encrypted on your device before they leave it. The server only relays unreadable ciphertext in memory and never stores message content.</p>
+          </details>
+          <details>
+            <summary>How do I pay for Premium?</summary>
+            <p>With cryptocurrency, so no card and no name are needed. Premium switches on automatically once the network confirms the payment, usually within a few minutes, and paying again adds time on top.</p>
+          </details>
+          <details>
+            <summary>Does it work on Android and on the web?</summary>
+            <p>Both. Open the encrypted web app in any modern browser, or download the Android app if you want alerts when Ghost Talk is closed.</p>
+          </details>
+          <details>
+            <summary>Is there a group chat?</summary>
+            <p>Group calls are available on Premium, including during your free week. One-to-one chat and calls are available to everyone.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <h2>Try it for a week. Keep it free after that.</h2>
+        <p>No account, no card, no email. Open Ghost Talk, share your Ghost ID with one person you trust, and see how a private conversation is supposed to feel.</p>
+        <div class="cta-group">
+          <a href="/app" class="btn btn-primary">Open Ghost Talk</a>
+          <a href="/download-apk" class="btn btn-secondary">Get the Android app</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site wrap">
     <div>© 2026 Ghost Talk. Private &amp; encrypted.</div>
     <div>
-      <a onclick="openModal('tos-modal')">Terms of Service</a> &bull; 
-      <a onclick="openModal('privacy-modal')">Privacy Policy</a>
+      <a href="#" onclick="openModal('tos-modal'); return false;">Terms of Service</a> &bull;
+      <a href="#" onclick="openModal('privacy-modal'); return false;">Privacy Policy</a>
     </div>
   </footer>
 
-  <!-- Terms Modal -->
   <div id="tos-modal" class="modal">
     <div class="modal-content">
       <button class="close-modal" onclick="closeModal('tos-modal')">&times;</button>
       <h2>Terms of Service</h2>
       <p>Ghost Talk is a private, end-to-end encrypted messaging and calling service.</p>
       <p>You are responsible for your own device security and for how you use the service. You may not use Ghost Talk for anything unlawful, to harass others, or to abuse the service, and we may suspend accounts that do. Premium passes are paid in cryptocurrency and are generally non-refundable. We do not keep message logs or call records.</p>
+      <p>The free launch week is offered once per account. When it ends, Premium features stop unless you choose a paid plan; nothing is charged automatically and no payment details are stored by Ghost Talk.</p>
     </div>
   </div>
 
-  <!-- Privacy Modal -->
   <div id="privacy-modal" class="modal">
     <div class="modal-content">
       <button class="close-modal" onclick="closeModal('privacy-modal')">&times;</button>
       <h2>Privacy Policy</h2>
-      <p>Message content, call content and files are end-to-end encrypted and are never stored on our servers. We keep only an anonymous account record (Ghost ID, hashed device secret, plan status and expiry, optional handle, sign-up time and, if you arrived through a partner link, its campaign code). Payments are processed by NOWPayments; we receive only a payment confirmation. Like any online service, our hosting provider can see network-level information such as IP addresses of connections, and calls between two people connect directly unless a relay is used. <strong>Optional alerts (Android app):</strong> if you turn them on we keep your phone's push token until you turn them off. An alert only says "New secure message" or "Incoming secure call" and never contains a name, text or key; Google's push service can see that an alert reached your phone, not who sent it or what it was. So that a sender's app can deliver once you open the app, our server remembers in memory only, for 2 minutes, which Ghost IDs tried to reach you; nothing is queued. If you block someone we store only a one-way hash of their ID so they can no longer message, call or alert you.</p>
+      <p>Message content, call content and files are end-to-end encrypted and are never stored on our servers. We keep only an anonymous account record (Ghost ID, hashed device secret, plan status and expiry, optional handle, sign-up time and, if you arrived through a partner link, its campaign code). Payments are processed by NOWPayments; we receive only a payment confirmation. Like any online service, our hosting provider can see network-level information such as IP addresses of connections, and calls between two people connect directly unless a relay is used.</p>
+      <p><strong>Optional alerts (Android app):</strong> if you turn them on we keep your phone's push token until you turn them off. An alert only says "New secure message" or "Incoming secure call" and never contains a name, text or key; Google's push service can see that an alert reached your phone, not who sent it or what it was. So that a sender's app can deliver once you open the app, our server remembers in memory only, for 2 minutes, which Ghost IDs tried to reach you; nothing is queued. If you block someone we store only a one-way hash of their ID.</p>
       <p>No cookies, no tracking pixels, and no third-party telemetry are integrated into the Ghost Talk ecosystem.</p>
     </div>
   </div>
@@ -374,14 +817,21 @@
       }
     })();
 
-
     // Show the live prices from the server (the admin dashboard controls them).
     fetch('/api/payment-info').then(r => r.json()).then(d => {
       const m = Number(d.pricing.monthly), y = Number(d.pricing.yearly);
-      document.getElementById('price-monthly').textContent = '$' + m.toFixed(2);
-      document.getElementById('price-yearly').textContent = '$' + y.toFixed(2);
+      if (!Number.isFinite(m) || !Number.isFinite(y)) return;
+      const monthly = '$' + m.toFixed(2);
+      const yearly = '$' + y.toFixed(2);
+      const monthlyEl = document.getElementById('price-monthly');
+      const yearlyEl = document.getElementById('price-yearly');
+      if (monthlyEl) monthlyEl.textContent = monthly;
+      if (yearlyEl) yearlyEl.textContent = yearly;
+      document.querySelectorAll('.live-monthly').forEach(el => { el.textContent = monthly; });
+      document.querySelectorAll('.live-yearly').forEach(el => { el.textContent = yearly; });
       const pct = Math.round((1 - y / (m * 12)) * 100);
-      if (pct > 0) document.getElementById('price-save').textContent = '(save ' + pct + '%)';
+      const save = document.getElementById('price-save');
+      if (save && pct > 0) save.textContent = '(save ' + pct + '%)';
     }).catch(() => {});
 
     function switchTab(evt, tabId) {
@@ -399,11 +849,9 @@
       document.getElementById(modalId).style.display = 'none';
     }
 
-    window.onclick = function(event) {
-      if (event.target.classList.contains('modal')) {
-        event.target.style.display = 'none';
-      }
-    }
+    window.onclick = function (event) {
+      if (event.target.classList.contains('modal')) event.target.style.display = 'none';
+    };
   </script>
 </body>
 </html>

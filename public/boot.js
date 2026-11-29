@@ -20,3 +20,12 @@
   window.addEventListener('error', function (e) { fail(e && e.message ? e.message : 'script error'); });
   setTimeout(function () { fail('the app script did not load'); }, 6000);
 })();
+
+// The free launch-week notice lives in its own file, so it can be updated without touching
+// the main app script. Same origin, so the strict script-src policy still allows it.
+(function () {
+  var s = document.createElement('script');
+  s.src = './free-week.js';
+  s.defer = true;
+  document.head.appendChild(s);
+})();

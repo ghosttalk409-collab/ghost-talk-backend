@@ -36,6 +36,12 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => 
 const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'data.json');
 const DAY = 24 * 60 * 60 * 1000;
 const KEY_REGEX = /^GHOST-[A-Z0-9]{3,16}$/;
+// Launch offer: every identity gets one free week of Premium. Set FREE_WEEK_DAYS=0 to switch the
+// offer off without a code change. The window is stored apart from a paid pass, so buying during
+// the free week adds time on top of it instead of replacing it.
+const FREE_WEEK_DAYS = process.env.FREE_WEEK_DAYS === undefined
+  ? 7
+  : Math.max(0, Number(process.env.FREE_WEEK_DAYS) || 0);
 
 if (!ADMIN_SECRET || !MASTER_KEY) console.warn('WARNING: ADMIN_SECRET / MASTER_KEY not set - admin features are disabled.');
 if (!NOWPAYMENTS_API_KEY || !NOWPAYMENTS_IPN_KEY) console.warn('WARNING: NOWPayments keys not set - payments are disabled.');
@@ -139,7 +145,22 @@ function rebuildHandles() {
 function tierOf(acc) {
   if (!acc) return 'FREE';
   if (acc.tier === 'PREMIUM' && (!acc.expiresAt || acc.expiresAt > Date.now())) return 'PREMIUM';
+  if (acc.promoEndsAt && acc.promoEndsAt > Date.now()) return 'PREMIUM';   // free launch week
   return 'FREE';
+}
+// Give a brand-new identity its free week. promoStartedAt is kept forever, so the week is given
+// once per identity and never comes back when the offer is still running for other people.
+function startFreeWeek(acc, now = Date.now()) {
+  if (!acc || FREE_WEEK_DAYS <= 0 || acc.promoStartedAt || acc.promoEndsAt) return false;
+  acc.promoStartedAt = now;
+  acc.promoEndsAt = now + FREE_WEEK_DAYS * DAY;
+  return true;
+}
+// When a paid pass starts counting: never throw away free days the user has not used yet.
+function premiumFrom(acc, now) {
+  const paid = acc.expiresAt && acc.expiresAt > now ? acc.expiresAt : 0;
+  const promo = acc.promoEndsAt && acc.promoEndsAt > now ? acc.promoEndsAt : 0;
+  return Math.max(paid, promo, now);
 }
 function resolveAddress(addr) {
   if (typeof addr !== 'string') return null;
@@ -154,7 +175,15 @@ function send(ws, obj) {
 }
 function accountStatus(key) {
   const acc = db.accounts[key];
-  return { tier: tierOf(acc), expiresAt: (acc && acc.expiresAt) || null, handle: (acc && acc.handle) || null };
+  const now = Date.now();
+  const passEnds = (acc && acc.expiresAt) || 0;
+  const promoEnds = acc && acc.promoEndsAt && acc.promoEndsAt > now ? acc.promoEndsAt : 0;
+  return {
+    tier: tierOf(acc),
+    // The app counts down to whichever access ends last, so a free week and a paid pass both show.
+    expiresAt: Math.max(passEnds, promoEnds) || null,
+    handle: (acc && acc.handle) || null
+  };
 }
 function notifyTier(key, extra = {}) {
   send(clients.get(key), { type: 'tier-updated', ...accountStatus(key), ...extra });
@@ -194,7 +223,7 @@ function grantPremium(key, days, paid = false) {
   let acc = db.accounts[key];
   if (!acc) acc = db.accounts[key] = { secretHash: null, tier: 'FREE', expiresAt: null, handle: null, registeredAt: Date.now() };
   const now = Date.now();
-  const base = tierOf(acc) === 'PREMIUM' && acc.expiresAt ? acc.expiresAt : now; // stack renewals
+  const base = premiumFrom(acc, now);              // stack renewals, keep unused free-week days
   acc.tier = 'PREMIUM';
   acc.expiresAt = base + days * DAY;
   if (paid) { acc.paid = true; acc.lastPaidAt = now; } // real purchase (used for affiliate conversions)
@@ -211,6 +240,11 @@ setInterval(() => {
     if (acc.tier === 'PREMIUM' && acc.expiresAt && now >= acc.expiresAt) {
       setFree(key);
       notifyTier(key, { message: 'Pass expired.' });
+      changed = true;
+    }
+    if (acc.promoEndsAt && now >= acc.promoEndsAt) {
+      delete acc.promoEndsAt;                      // promoStartedAt stays, so it is never repeated
+      if (tierOf(acc) === 'FREE') notifyTier(key, { message: 'Your free launch week has ended. Premium features are locked until you choose a plan.' });
       changed = true;
     }
   }
@@ -462,6 +496,16 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json({ limit: '50kb' }));
 
 app.get('/api/payment-info', (req, res) => res.json({ pricing: planPricing }));
+
+// Whether this identity is still inside its free launch week, so the app can show the countdown
+// and the reminder that Premium has to be chosen once the week is over.
+app.get('/api/launch', limit(120, 60000), (req, res) => {
+  const key = normalizeKey(String(req.query.key || ''));
+  const acc = key ? db.accounts[key] : null;
+  const now = Date.now();
+  const promoEndsAt = acc && acc.promoEndsAt && acc.promoEndsAt > now ? acc.promoEndsAt : null;
+  res.json({ freeWeekDays: FREE_WEEK_DAYS, promoEndsAt, tier: tierOf(acc) });
+});
 
 // Optional: fetch short-lived TURN credentials from a provider's REST API instead of
 // static ones. Works with any endpoint returning a WebRTC iceServers array, e.g.
@@ -1012,6 +1056,7 @@ function handleMessage(ws, data) {
     } else if (!safeEqual(acc.secretHash, hash)) {
       return send(ws, { type: 'register-error', reason: 'identity-taken', message: 'This identity belongs to someone else.' });
     }
+    startFreeWeek(acc);                          // one free week of Premium, once per identity
     if (tierOf(acc) === 'FREE' && acc.tier === 'PREMIUM') setFree(key); // lazily expire
     scheduleSave();
 

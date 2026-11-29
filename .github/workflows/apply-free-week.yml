@@ -172,12 +172,7 @@ jobs:
           git config user.email "ghosttalk409@gmail.com"
           git rm -q .github/workflows/apply-free-week.yml
           git add server.js public/boot.js
-          git commit -m "feat: give every account a free week of Premium
-
-Every new identity starts with seven days of Premium, so video calls, file
-sharing, group calls and custom handles are unlocked from the first minute.
-The week is tracked separately from a paid pass, so buying during it adds time
-on top instead of replacing it, and /api/launch lets the app show the countdown."
+          git commit -m "feat: give every account a free week of Premium" -m "Every new identity starts with seven days of Premium, so video calls, file sharing, group calls and custom handles are unlocked from the first minute. The week is tracked separately from a paid pass, so buying during it adds time on top of it instead of replacing it, and /api/launch lets the app show the countdown."
           for i in 1 2 3; do
             if git push origin HEAD:main; then exit 0; fi
             git pull --rebase --autostash origin main

@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // This page is served by the backend itself (/app), so it talks to the host it was loaded from.
   // The Android app (Capacitor) loads from a local origin and uses the fixed backend address instead.
-  const BACKEND_URL = 'https://ghost-talk-backend.onrender.com';
+  const BACKEND_URL = 'https://trace-zero.onrender.com';
   const pageHost = window.location.hostname;
   const isLocalOrigin = pageHost === 'localhost' || pageHost === '127.0.0.1' || pageHost === '';
   const isDevServer = isLocalOrigin && window.location.port === '8158';

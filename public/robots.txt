@@ -6,4 +6,4 @@ Disallow: /admin-panel
 Disallow: /master-registry
 Disallow: /affiliate-registry
 
-Sitemap: https://ghost-talk-backend.onrender.com/sitemap.xml
+Sitemap: https://trace-zero.onrender.com/sitemap.xml

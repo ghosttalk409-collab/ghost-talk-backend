@@ -12,7 +12,7 @@
     if (c) {
       var d = document.createElement('div');
       d.className = 'msg sys';
-      d.textContent = 'Ghost Talk could not start (' + why + '). Reload the page. If this keeps happening, a file is missing on the server: app.js, e2e.js and security.js must all be in the public folder.';
+      d.textContent = 'Trace Zero could not start (' + why + '). Reload the page. If this keeps happening, a file is missing on the server: app.js, e2e.js and security.js must all be in the public folder.';
       c.appendChild(d);
     }
   }

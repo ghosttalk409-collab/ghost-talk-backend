@@ -1,5 +1,5 @@
 /**
- * Ghost Talk end-to-end encryption (chat, files, and call-setup authentication).
+ * Trace Zero end-to-end encryption (chat, files, and call-setup authentication).
  *
  * - Every secure session uses a FRESH ECDH P-256 key pair that lives only in memory and is
  *   non-extractable. Nothing is ever written to disk. (Per-session keys => forward secrecy.)

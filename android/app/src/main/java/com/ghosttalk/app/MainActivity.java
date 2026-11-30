@@ -36,7 +36,7 @@ public class MainActivity extends BridgeActivity {
         askForNotifications();
     }
 
-    // The system dialog is shown at most twice; after that Android stops asking. Ghost Talk then
+    // The system dialog is shown at most twice; after that Android stops asking. Trace Zero then
     // offers a button that opens the notification settings screen directly.
     private void askForNotifications() {
         if (Build.VERSION.SDK_INT < 33) return;

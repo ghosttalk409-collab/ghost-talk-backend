@@ -615,7 +615,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function noteAlertSent(ck, n) {
     if ((alertNoted.get(ck) || 0) > Date.now()) return;
     alertNoted.set(ck, Date.now() + WAIT_MS);
-    logChat(`System: ${nameFor(ck)} is offline. A silent alert was sent (it contains no names or text). If they open Ghost Talk within 2 minutes, your ${n === 1 ? 'message is' : 'messages are'} delivered automatically.`);
+    logChat(`System: ${nameFor(ck)} is offline. A silent alert was sent (it contains no names or text). If they open Trace Zero within 2 minutes, your ${n === 1 ? 'message is' : 'messages are'} delivered automatically.`);
   }
   function queueWaiting(ck) {
     let n = 0; const now = Date.now();
@@ -650,7 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function startWaitingCall(target, video) {
     pendingCall = { target, video: !!video, until: Date.now() + WAIT_MS };
-    logChat(`System: ${nameFor(target)} is not in the app. A silent ring alert was sent. If they open Ghost Talk within 2 minutes, the call starts automatically. Press End to cancel.`);
+    logChat(`System: ${nameFor(target)} is not in the app. A silent ring alert was sent. If they open Trace Zero within 2 minutes, the call starts automatically. Press End to cancel.`);
   }
   function resumePendingCall(ck) {
     const pc = pendingCall;
@@ -725,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
         await localNotifications.schedule({
           notifications: [{
             id: nextNotificationId(),
-            title: 'Ghost Talk',
+            title: 'Trace Zero',
             body,
             channelId: channelId || 'ghost_msgs'
           }]
@@ -734,7 +734,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (!away() || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-    try { new Notification('Ghost Talk', { body, tag: 'gt-local', renotify: true }); } catch (e) { /* e.g. Android Chrome needs a service worker */ }
+    try { new Notification('Trace Zero', { body, tag: 'gt-local', renotify: true }); } catch (e) { /* e.g. Android Chrome needs a service worker */ }
   }
   function announceIncoming() {
     if (!away()) return;
@@ -754,7 +754,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let perm = await localNotifications.checkPermissions();
         if (perm.display !== 'granted') perm = await localNotifications.requestPermissions();
         if (perm.display !== 'granted') {
-          if (!silent) alert('Notifications are blocked. Allow them for Ghost Talk in your phone settings, then try again.');
+          if (!silent) alert('Notifications are blocked. Allow them for Trace Zero in your phone settings, then try again.');
           return false;
         }
         try {
@@ -782,7 +782,7 @@ document.addEventListener('DOMContentLoaded', () => {
       alertsOn = true;
       localStorage.setItem('ghost_alerts', '1');
       updateAlertsUI();
-      logChat('System: Alerts on. Ghost Talk will keep a private connection open so you are notified while the app is in the background. No Google services are used.');
+      logChat('System: Alerts on. Trace Zero will keep a private connection open so you are notified while the app is in the background. No Google services are used.');
       return true;
     } catch (e) {
       if (!silent) alert('Could not turn on alerts: ' + (e && e.message ? e.message : 'unknown error'));
@@ -805,9 +805,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let alertsSheet = null;
   function alertsStatusText() {
     if (isNative) {
-      if (!localNotifications && !pushPlugin) return 'This APK was built without the notification module, so alerts cannot be switched on. Install the newest Ghost Talk APK from the download link, then try again.';
+      if (!localNotifications && !pushPlugin) return 'This APK was built without the notification module, so alerts cannot be switched on. Install the newest Trace Zero APK from the download link, then try again.';
       if (!alertsOn) return 'Alerts are OFF. You only receive messages and calls while the app is open.';
-      return 'Alerts are ON. Ghost Talk keeps a private connection open so you are told about messages and calls while the app is in the background. Android may still stop the app after long idle periods or on very aggressive battery savers.';
+      return 'Alerts are ON. Trace Zero keeps a private connection open so you are told about messages and calls while the app is in the background. Android may still stop the app after long idle periods or on very aggressive battery savers.';
     }
     return 'Background alerts work in the Android app. In this browser you get a sound, a vibration and (if you allow it) a notification while the page is open.';
   }
@@ -891,7 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.id = 'gt-notif-banner';
     bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:150;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;background:#141817;border-top:1px solid var(--line);color:var(--text);font-size:12px';
     const txt = document.createElement('span');
-    txt.textContent = '🔕 Notifications are blocked for Ghost Talk. Allow them so calls and messages reach you.';
+    txt.textContent = '🔕 Notifications are blocked for Trace Zero. Allow them so calls and messages reach you.';
     const allow = document.createElement('button'); allow.className = 'btn-green'; allow.textContent = 'Allow';
     const settings = document.createElement('button'); settings.className = 'btn-secondary'; settings.textContent = 'Open settings';
     const close = document.createElement('button'); close.className = 'btn-secondary'; close.textContent = '✕';
@@ -1511,7 +1511,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localStream: null, peers: new Map(), invite: null, ui: null
   };
   const myGroupKey = () => accountKey;
-  // Identity is always the permanent Ghost ID, never the display name, so tie-breaks agree on
+  // Identity is always the permanent Trace ID, never the display name, so tie-breaks agree on
   // every device even when somebody uses a custom handle.
   const groupIdOf = msg => (typeof msg.me === 'string' && /^GHOST-[A-Z0-9]{3,16}$/.test(msg.me)) ? msg.me : String(msg.senderKey || '');
   // Exactly one side of each pair opens the connection: the one whose ID sorts first.
@@ -2032,7 +2032,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderContacts() {
     contactsListContainer.innerHTML = '';
     if (ramContacts.length === 0) {
-      contactsListContainer.innerHTML = '<div class="empty">No contacts yet. Paste a friend\'s Ghost ID above, or tap Scan to scan their QR code.</div>';
+      contactsListContainer.innerHTML = '<div class="empty">No contacts yet. Paste a friend\'s Trace ID above, or tap Scan to scan their QR code.</div>';
       return;
     }
     ramContacts.forEach((c, idx) => {
@@ -2132,7 +2132,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function openPaymentModal(reason) {
     const renewing = isPremiumUser;
-    if (paymentTitle) paymentTitle.textContent = renewing ? 'Extend your Premium' : 'Unlock Ghost Talk Premium';
+    if (paymentTitle) paymentTitle.textContent = renewing ? 'Extend your Premium' : 'Unlock Trace Zero Premium';
     if (paymentDesc) {
       const exp = parseInt(localStorage.getItem('ghost_tier_expiry') || '0', 10);
       paymentDesc.textContent = (reason ? reason + ' ' : '') +
@@ -2166,9 +2166,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnShare) {
     btnShare.onclick = async () => {
       const link = `${window.location.origin}/app`;
-      const text = `Chat with me privately on Ghost Talk (end-to-end encrypted). My Ghost ID: ${displayIdentity()}`;
+      const text = `Chat with me privately on Trace Zero (end-to-end encrypted). My Trace ID: ${displayIdentity()}`;
       try {
-        if (navigator.share) await navigator.share({ title: 'Ghost Talk', text, url: link });
+        if (navigator.share) await navigator.share({ title: 'Trace Zero', text, url: link });
         else if (navigator.clipboard) { await navigator.clipboard.writeText(`${text}\n${link}`); logChat('System: Invite copied. Paste it to your friend.'); }
       } catch (e) { /* share dialog dismissed */ }
     };
@@ -2294,7 +2294,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!window.jsQR) return;
           const imageData = ctx.getImageData(0, 0, img.width, img.height);
           const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'dontInvert' });
-          if (!code || !code.data || !acceptScannedKey(code.data)) alert('No valid Ghost Talk QR code found in image.');
+          if (!code || !code.data || !acceptScannedKey(code.data)) alert('No valid Trace Zero QR code found in image.');
         };
         img.src = event.target.result;
       };

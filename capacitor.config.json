@@ -1,6 +1,6 @@
 {
   "appId": "com.ghosttalk.app",
-  "appName": "Ghost Talk",
+  "appName": "Trace Zero",
   "webDir": "public",
   "android": {
     "webContentsDebuggingEnabled": false

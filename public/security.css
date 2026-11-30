@@ -4,7 +4,7 @@ body.privacy-blur #video-container {
   transition: filter 0.1s ease-in-out;
 }
 
-/* Full-screen cover shown while Ghost Talk is not the foreground window.
+/* Full-screen cover shown while Trace Zero is not the foreground window.
    It hides the chat, contact list and photos in the task switcher / alt-tab preview. */
 .gt-privacy-shield {
   position: fixed;

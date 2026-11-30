@@ -15,7 +15,7 @@ import android.os.PowerManager;
 
 /**
  * A quiet foreground service whose only job is to stop Android from freezing the app's secure
- * WebSocket while Ghost Talk is in the background. It shows one low-importance notification
+ * WebSocket while Trace Zero is in the background. It shows one low-importance notification
  * ("Connected for alerts"), which the user can hide from the notification shade but not disable
  * while it runs. Turning alerts off stops the service completely.
  *
@@ -49,7 +49,7 @@ public class GhostAlertService extends Service {
     };
 
     /**
-     * Creates every channel Ghost Talk uses. Called from MainActivity on launch and from the plugin
+     * Creates every channel Trace Zero uses. Called from MainActivity on launch and from the plugin
      * before the service starts, so the channels exist (and appear in the system notification
      * settings) even when a message has not arrived yet.
      */
@@ -61,7 +61,7 @@ public class GhostAlertService extends Service {
 
             if (nm.getNotificationChannel(CHANNEL_ID) == null) {
                 NotificationChannel ch = new NotificationChannel(CHANNEL_ID, "Alerts connection", NotificationManager.IMPORTANCE_MIN);
-                ch.setDescription("Keeps Ghost Talk connected so call and message alerts arrive");
+                ch.setDescription("Keeps Trace Zero connected so call and message alerts arrive");
                 ch.setShowBadge(false);
                 ch.enableVibration(false);
                 ch.setSound(null, null);
@@ -159,7 +159,7 @@ public class GhostAlertService extends Service {
         Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? new Notification.Builder(this, CHANNEL_ID)
                 : new Notification.Builder(this);
-        b.setContentTitle("Ghost Talk")
+        b.setContentTitle("Trace Zero")
          .setContentText("Connected for alerts")
          .setSmallIcon(android.R.drawable.stat_notify_chat)
          .setOngoing(true)

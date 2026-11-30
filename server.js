@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Ghost Talk backend (hardened).
+ * Trace Zero backend (hardened).
  *
  * Environment variables (set these in Render > Environment):
  *   NOWPAYMENTS_API_KEY   NOWPayments API key (NEW one - rotate the leaked one)
@@ -344,7 +344,7 @@ app.get('/admin-panel', limit(30, 60000), (req, res) => {
 
 app.get('/download-apk', (req, res) => {
   const apkFilePath = path.join(__dirname, 'public', 'GhostTalk.apk');
-  res.download(apkFilePath, 'GhostTalk.apk', err => {
+  res.download(apkFilePath, 'TraceZero.apk', err => {
     if (err && !res.headersSent) {
       res.status(404).send(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Direct Download Notice</title></head>
 <body style="background:#0b0f0e;color:#f3f4f6;font-family:sans-serif;text-align:center;padding-top:120px;">
@@ -568,7 +568,7 @@ app.post('/api/create-payment', limit(10, 60000), async (req, res) => {
       headers: { 'x-api-key': NOWPAYMENTS_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         price_amount: price, price_currency: 'usd', order_id: orderId,
-        order_description: `Ghost Talk ${plan} pass`,
+        order_description: `Trace Zero ${plan} pass`,
         ipn_callback_url: `${PUBLIC_URL}/api/nowpayments-webhook`,
         success_url: `${SITE_URL}/app?paid=1`, cancel_url: `${SITE_URL}/app`
       }),
@@ -640,7 +640,7 @@ app.get('/master-registry', limit(30, 60000), (req, res) => {
   const keyJs = JSON.stringify(String(req.query.key)).replace(/</g, '\\u003c');
 
   res.send(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ghost Talk - Master Registry</title><style>${PAGE_CSS}</style></head><body>
+<title>Trace Zero - Master Registry</title><style>${PAGE_CSS}</style></head><body>
 <h2 style="color:#c5a059;margin-bottom:6px;">MASTER REGISTRY LEDGER</h2>
 <p style="color:#8892b0;margin-bottom:20px;">Signup and conversion registry (read-only). Storage: ${escapeHtml(storageMode)}.</p>${warn}
 <div class="card">
@@ -775,7 +775,7 @@ async function fcmPush(token, kind) {
     headers: { Authorization: 'Bearer ' + await fcmAccessToken(), 'Content-Type': 'application/json' },
     body: JSON.stringify({ message: {
       token,
-      notification: { title: 'Ghost Talk', body: call ? 'Incoming secure call' : 'New secure message' },
+      notification: { title: 'Trace Zero', body: call ? 'Incoming secure call' : 'New secure message' },
       data: { kind },
       android: { priority: 'HIGH', ttl: call ? '45s' : '120s',
         notification: { channel_id: call ? 'ghost_calls' : 'ghost_msgs', sound: 'default', visibility: 'PRIVATE', tag: 'gt-' + kind } }
@@ -1139,7 +1139,7 @@ function handleMessage(ws, data) {
 
 wss.on('connection', (ws, req) => {
   // A random website must not be able to open a socket here (guessing account/admin secrets, or
-  // probing which Ghost IDs are online). The Android app sends no Origin header, so it is unaffected.
+  // probing which Trace IDs are online). The Android app sends no Origin header, so it is unaffected.
   const wsOrigin = req && req.headers && req.headers.origin;
   if (wsOrigin && !originAllowed(wsOrigin)) { try { ws.close(4008, 'origin not allowed'); } catch {} return; }
   ws.isAlive = true;
@@ -1215,5 +1215,5 @@ initStoreWithRetry().then(() => {
   rebuildHandles();
   const sp = db.settings && db.settings.pricing;
   if (sp && sp.monthly >= 1 && sp.yearly >= 1) planPricing = { monthly: Number(sp.monthly), yearly: Number(sp.yearly) };
-  server.listen(PORT, '0.0.0.0', () => console.log(`Ghost Talk live on port ${PORT}`));
+  server.listen(PORT, '0.0.0.0', () => console.log(`Trace Zero live on port ${PORT}`));
 }).catch(err => { console.error('Failed to start:', err); process.exit(1); });

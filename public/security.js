@@ -1,5 +1,5 @@
 /**
- * Ghost Talk client-side privacy guard.
+ * Trace Zero client-side privacy guard.
  *
  * IMPORTANT, and previously misleading: no JavaScript can stop an operating-system screenshot.
  * The real protection is FLAG_SECURE in MainActivity.java, which makes the Android app's window
@@ -62,12 +62,12 @@ export class SecurityGuard {
 
   initClipboardDefense() {
     // Copying chat text puts a redaction notice on the clipboard instead of the message.
-    // The identity field is the one exception: people need to share their Ghost ID.
+    // The identity field is the one exception: people need to share their Trace ID.
     const redact = (e) => {
       const el = document.activeElement;
       if (el && el.id === 'my-identity') return;
       if (e.clipboardData) {
-        e.clipboardData.setData('text/plain', '[GHOST TALK: CONTENT REDACTED FOR SECURITY]');
+        e.clipboardData.setData('text/plain', '[TRACE ZERO: CONTENT REDACTED FOR SECURITY]');
         e.preventDefault();
       }
     };
@@ -88,7 +88,7 @@ export class SecurityGuard {
     shield.className = 'gt-privacy-shield';
     const text = document.createElement('div');
     text.className = 'gt-privacy-shield-text';
-    text.textContent = 'Ghost Talk — hidden for privacy';
+    text.textContent = 'Trace Zero — hidden for privacy';
     shield.appendChild(text);
     (document.body || document.documentElement).appendChild(shield);
   }

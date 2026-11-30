@@ -1,7 +1,8 @@
 name: Rename to Trace Zero
 
-# One-off helper: applies tools/rename_trace_zero.py, commits the result and
-# deletes itself in the same commit. Triggered by hand only.
+# One-off helper: applies tools/rename_trace_zero.py and commits the result.
+# It leaves itself and build.yml alone on purpose: the repo token is not allowed
+# to create or update workflow files, and that is what blocked the first run.
 on:
   workflow_dispatch:
 
@@ -25,11 +26,11 @@ jobs:
       - name: Remove the helper and commit the result
         run: |
           set -euo pipefail
-          git rm -q .github/workflows/apply-rename.yml tools/rename_trace_zero.py
+          git rm -q tools/rename_trace_zero.py
           git config user.name "trace-zero-build"
           git config user.email "ghosttalk409@gmail.com"
           git add -A
-          git commit -m "feat: rename the app to Trace Zero" -m "Only user-visible text changes: page copy, page and tab titles, share previews, web manifest, Android app label, notification titles and channel descriptions, and the APK filename. Account IDs (GHOST-...), local storage keys, notification channel IDs, encryption labels, the com.ghosttalk.app package id and the live web address are untouched, so existing accounts, messages and installs keep working."
+          git commit -m "feat: rename the app to Trace Zero" -m "Only user-visible text changes: page copy, page and tab titles, share previews, web manifest, Android app label, notification titles and channel descriptions, and the filename the APK downloads as. Account IDs (GHOST-...), local storage keys, notification channel IDs, encryption labels, the com.ghosttalk.app package id and the live web address are untouched, so existing accounts, messages and installs keep working."
           for attempt in 1 2 3 4 5; do
             git fetch -q origin main
             if ! git rebase -q origin/main; then git rebase --abort || true; sleep 20; continue; fi

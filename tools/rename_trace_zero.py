@@ -2,8 +2,8 @@
 """Rename the user-visible product name from "Ghost Talk" to "Trace Zero".
 
 Only strings that a person can actually read are changed: page copy, titles,
-share previews, the web manifest, the Android app label, notification titles and
-notification-channel descriptions.
+share previews, the web manifest, the Android app label, notification titles,
+notification-channel descriptions and the downloaded APK's filename.
 
 Deliberately NOT changed, because doing so would break the running app:
   * GHOST-XXXXXXX account IDs           (baked into every existing account)
@@ -13,6 +13,10 @@ Deliberately NOT changed, because doing so would break the running app:
   * com.ghosttalk.app package id        (a new id installs a second app)
   * https://ghost-talk-backend.onrender.com  (the live address + Google proof)
   * GhostAlertService / GhostAlerts plugin class names
+  * .github/workflows/*                 (the repo token may not edit workflows)
+
+The APK is still built to public/GhostTalk.apk by CI; only the name it is served
+under changes, which is what a person downloading it actually sees.
 """
 
 import os
@@ -50,7 +54,11 @@ PLAIN = {
         ("Ghost Talk", "Trace Zero"),
         ("Ghost ID", "Trace ID"),
     ],
-    "server.js": [("Ghost Talk", "Trace Zero"), ("Ghost IDs", "Trace IDs")],
+    "server.js": [
+        ("Ghost Talk", "Trace Zero"),
+        ("Ghost IDs", "Trace IDs"),
+        ("res.download(apkFilePath, 'GhostTalk.apk'", "res.download(apkFilePath, 'TraceZero.apk'"),
+    ],
     "android/app/src/main/res/values/strings.xml": [("Ghost Talk", "Trace Zero")],
     "android/app/src/main/java/com/ghosttalk/app/GhostAlertService.java": [
         ("Ghost Talk", "Trace Zero")
@@ -59,43 +67,10 @@ PLAIN = {
         ("Ghost Talk", "Trace Zero")
     ],
     "capacitor.config.json": [("Ghost Talk", "Trace Zero")],
-    ".github/workflows/build.yml": [("Ghost Talk", "Trace Zero")],
 }
 
 # Exact multi-line edits that need more care than a blind search/replace.
-SPECIAL = [
-    (
-        "server.js",
-        "app.get('/download-apk', (req, res) => {\n"
-        "  const apkFilePath = path.join(__dirname, 'public', 'GhostTalk.apk');\n"
-        "  res.download(apkFilePath, 'GhostTalk.apk', err => {",
-        "app.get('/download-apk', (req, res) => {\n"
-        "  // The APK is published as TraceZero.apk. The old filename is only a fallback so the\n"
-        "  // download button keeps working during the few minutes before CI rebuilds the app.\n"
-        "  const newApkPath = path.join(__dirname, 'public', 'TraceZero.apk');\n"
-        "  const apkFilePath = fs.existsSync(newApkPath) ? newApkPath : path.join(__dirname, 'public', 'GhostTalk.apk');\n"
-        "  res.download(apkFilePath, 'TraceZero.apk', err => {",
-    ),
-    (
-        ".github/workflows/build.yml",
-        '          name: GhostTalk-Debug-APK',
-        '          name: TraceZero-Debug-APK',
-    ),
-    (
-        ".github/workflows/build.yml",
-        '          cp "$SRC" public/GhostTalk.apk\n'
-        '          ls -l public/GhostTalk.apk\n'
-        '          git config user.name "ghost-talk-build"\n'
-        '          git config user.email "ghosttalk409@gmail.com"\n'
-        '          git add public/GhostTalk.apk',
-        '          cp "$SRC" public/TraceZero.apk\n'
-        '          ls -l public/TraceZero.apk\n'
-        '          git config user.name "trace-zero-build"\n'
-        '          git config user.email "ghosttalk409@gmail.com"\n'
-        '          git rm -q --ignore-unmatch public/GhostTalk.apk\n'
-        '          git add public/TraceZero.apk',
-    ),
-]
+SPECIAL = []
 
 
 def read(path):
